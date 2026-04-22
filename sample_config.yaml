@@ -1,0 +1,21 @@
+filters:
+  - type: rule
+    conditions:
+      - column: age
+        operator: ">="
+        value: 0
+      - column: age
+        operator: "<="
+        value: 120
+      - column: email
+        operator: regex
+        value: ".+@.+\\..+"
+      - column: email
+        operator: not_null
+  - type: stats
+    columns: ["revenue", "clicks", "latency_ms"]
+    method: zscore
+    threshold: 3.5
+  - type: ml
+    columns: ["revenue", "clicks", "latency_ms"]
+    contamination: 0.03

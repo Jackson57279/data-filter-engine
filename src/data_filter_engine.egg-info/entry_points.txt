@@ -1,0 +1,3 @@
+[console_scripts]
+filter-api = data_filter_engine.api.main:main
+filter-run = data_filter_engine.cli:main
